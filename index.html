@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dungeon Escape</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="card">
+    <h1>Dungeon Escape</h1>
+
+    <!-- Name entry screen -->
+    <div id="start-screen">
+      <p class="subtitle">You are trapped in a dungeon. Find the exit.</p>
+      <input type="text" id="name-input" placeholder="Enter your name..." maxlength="20" />
+      <button onclick="startGame()">Begin</button>
+    </div>
+
+    <!-- Game screen -->
+    <div id="game-screen" class="hidden">
+      <!-- Status bar -->
+      <div class="status-bar">
+        <div id="player-name" class="stat-name"></div>
+        <div class="stat-group">
+          <span class="stat-label">HP</span>
+          <div class="hp-bar-wrap">
+            <div id="hp-bar" class="hp-bar"></div>
+          </div>
+          <span id="hp-text" class="stat-value"></span>
+        </div>
+        <div class="stat-group">
+          <span class="stat-label">ATK</span>
+          <span id="atk-text" class="stat-value"></span>
+        </div>
+      </div>
+
+      <!-- Output log -->
+      <div id="log"></div>
+
+      <!-- Inventory -->
+      <div id="inventory-bar">
+        <span class="stat-label">Inventory:</span>
+        <span id="inventory-text">empty</span>
+      </div>
+
+      <!-- Input row -->
+      <div class="input-row">
+        <input type="text" id="cmd-input" placeholder="Type a command..." autocomplete="off" />
+        <button id="send-btn" onclick="submitCommand()">Send</button>
+      </div>
+
+      <!-- Quick action buttons -->
+      <div class="quick-btns">
+        <button onclick="runCmd('look')">Look</button>
+        <button onclick="runCmd('go north')">North</button>
+        <button onclick="runCmd('go south')">South</button>
+        <button onclick="runCmd('go east')">East</button>
+        <button onclick="runCmd('go west')">West</button>
+        <button onclick="runCmd('fight')">Fight</button>
+        <button onclick="runCmd('status')">Status</button>
+        <button onclick="runCmd('help')">Help</button>
+      </div>
+    </div>
+
+    <!-- Game over / win screen -->
+    <div id="end-screen" class="hidden">
+      <div id="end-message"></div>
+      <button onclick="resetGame()">Play Again</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
